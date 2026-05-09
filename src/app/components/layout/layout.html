@@ -1,0 +1,38 @@
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand" (click)="goHome()">
+      <div class="logo">CHU</div>
+      <div>
+        <h1>Gestion des Décès</h1>
+        <p>Plateforme de traçabilité hospitalière</p>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <button type="button" (click)="router.navigate(['/dashboard'])">
+        Dashboard
+      </button>
+      <button type="button" (click)="goHome()">
+        Mon espace
+      </button>
+      <button type="button" (click)="router.navigate(['/historique'])">
+  Historique
+</button>
+    </nav>
+
+    <div class="user-box" *ngIf="user">
+      <div class="user-info">
+        <strong>{{ user.nom }}</strong>
+        <span>{{ roleLabel }}</span>
+      </div>
+
+      <button type="button" (click)="logout()">
+        Déconnexion
+      </button>
+    </div>
+  </header>
+
+  <main class="content">
+    <router-outlet></router-outlet>
+  </main>
+</div>

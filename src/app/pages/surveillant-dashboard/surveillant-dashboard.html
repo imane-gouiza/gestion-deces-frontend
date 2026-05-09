@@ -1,0 +1,81 @@
+<div class="page">
+  <header class="header">
+    <div>
+      <h1>Espace Surveillant Général</h1>
+      <p>Contrôle des dossiers en attente et validation du certificat conforme.</p>
+    </div>
+  </header>
+
+  <section class="card">
+    <h2>Dossiers en attente de vérification</h2>
+
+    <div class="empty" *ngIf="dossiers.length === 0">
+      Aucun dossier en attente pour le moment.
+    </div>
+
+    <div class="table-wrapper" *ngIf="dossiers.length > 0">
+      <table>
+        <thead>
+          <tr>
+            <th>Référence</th>
+            <th>IPP</th>
+            <th>Patient</th>
+            <th>Service</th>
+            <th>Code cadavre</th>
+            <th>Statut</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let dossier of dossiers">
+            <td>{{ dossier.referenceDossier }}</td>
+            <td>{{ dossier.patient.ipp }}</td>
+            <td>{{ dossier.patient.nom }} {{ dossier.patient.prenom }}</td>
+            <td>{{ dossier.patient.serviceOrigine }}</td>
+            <td>{{ dossier.codeCadavre }}</td>
+            <td>
+              <span class="badge">{{ dossier.statut }}</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Scan / saisie du code cadavre</h2>
+    <p class="hint">Pour cette première version, le scan est simulé par une saisie manuelle du code.</p>
+
+    <div class="form-row">
+      <div class="field">
+        <label>Code cadavre</label>
+        <input
+          type="text"
+          [(ngModel)]="codeCadavre"
+          placeholder="Exemple : CAD-2026-0002"
+        />
+      </div>
+
+      <button type="button" (click)="validerCertificat()">
+        Valider certificat conforme
+      </button>
+    </div>
+
+    <div class="error" *ngIf="errorMessage">
+      {{ errorMessage }}
+    </div>
+
+    <div class="success" *ngIf="successMessage">
+      {{ successMessage }}
+    </div>
+  </section>
+
+  <section class="card result" *ngIf="dossierValide">
+    <h2>Dossier validé</h2>
+
+    <p><strong>Référence :</strong> {{ dossierValide.referenceDossier }}</p>
+    <p><strong>Patient :</strong> {{ dossierValide.patient.nom }} {{ dossierValide.patient.prenom }}</p>
+    <p><strong>Code cadavre :</strong> {{ dossierValide.codeCadavre }}</p>
+    <p><strong>Nouveau statut :</strong> {{ dossierValide.statut }}</p>
+  </section>
+</div>

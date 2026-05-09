@@ -1,0 +1,96 @@
+<div class="page">
+  <header class="header">
+    <div>
+      <h1>Historique des dossiers</h1>
+      <p>Consultation et suivi global des dossiers décès traités dans l’application.</p>
+    </div>
+  </header>
+
+  <section class="filters-card">
+    <div class="field">
+      <label>Recherche</label>
+      <input
+        type="text"
+        [(ngModel)]="recherche"
+        (input)="appliquerFiltres()"
+        placeholder="Référence, IPP, patient, service ou code cadavre"
+      />
+    </div>
+
+    <div class="field">
+      <label>Filtrer par statut</label>
+      <select [(ngModel)]="filtreStatut" (change)="appliquerFiltres()">
+        <option *ngFor="let statut of statuts" [value]="statut.value">
+          {{ statut.label }}
+        </option>
+      </select>
+    </div>
+
+    <button type="button" (click)="resetFiltres()">
+      Réinitialiser
+    </button>
+  </section>
+
+  <div class="error" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </div>
+
+  <section class="summary">
+    <div class="summary-card">
+      <span>Total affiché</span>
+      <strong>{{ dossiersFiltres.length }}</strong>
+    </div>
+
+    <div class="summary-card">
+      <span>Total général</span>
+      <strong>{{ dossiers.length }}</strong>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-title">
+      <h2>Liste des dossiers</h2>
+      <button type="button" (click)="chargerDossiers()">
+        Actualiser
+      </button>
+    </div>
+
+    <div class="empty" *ngIf="dossiersFiltres.length === 0">
+      Aucun dossier ne correspond aux critères sélectionnés.
+    </div>
+
+    <div class="table-wrapper" *ngIf="dossiersFiltres.length > 0">
+      <table>
+        <thead>
+          <tr>
+            <th>Référence</th>
+            <th>IPP</th>
+            <th>Patient</th>
+            <th>Service</th>
+            <th>Code cadavre</th>
+            <th>Date création</th>
+            <th>Créé par</th>
+            <th>Statut</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let dossier of dossiersFiltres">
+            <td>{{ dossier.referenceDossier }}</td>
+            <td>{{ dossier.patient.ipp }}</td>
+            <td>{{ dossier.patient.nom }} {{ dossier.patient.prenom }}</td>
+            <td>{{ dossier.patient.serviceOrigine }}</td>
+            <td>{{ dossier.codeCadavre }}</td>
+            <td>{{ dossier.dateCreation | date:'dd/MM/yyyy HH:mm' }}</td>
+            <td>{{ dossier.creePar?.nom || 'Agent BAF' }}</td>
+            <td>
+              <span class="badge" [ngClass]="getStatutClass(dossier.statut)">
+                {{ getStatutLabel(dossier.statut) }}
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>

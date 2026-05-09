@@ -1,0 +1,41 @@
+<div class="login-page">
+  <div class="login-card">
+    <div class="logo-circle"></div>
+
+    <h1>Circuit Décès CHU</h1>
+    <p>Plateforme de suivi et de traçabilité</p>
+
+    <form (ngSubmit)="login()">
+      <label>Email</label>
+      <input
+        type="email"
+        name="email"
+        [(ngModel)]="email"
+        placeholder="ex: baf@chu.ma"
+        required
+      />
+
+      <label>Mot de passe</label>
+      <input
+        type="password"
+        name="password"
+        [(ngModel)]="password"
+        placeholder="Votre mot de passe"
+        required
+      />
+
+      <div class="error" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </div>
+
+      <button type="submit">Se connecter</button>
+    </form>
+
+    <div class="demo">
+      <strong>Comptes de test</strong>
+      <span>BAF : baf@chu.ma / baf123</span>
+      <span>Surveillant : surveillant@chu.ma / surveillant123</span>
+      <span>Ambulancier : ambulancier@chu.ma / ambulancier123</span>
+    </div>
+  </div>
+</div>

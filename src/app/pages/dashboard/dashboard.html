@@ -1,0 +1,72 @@
+<div class="page">
+  <header class="header">
+    <div>
+      <h1>Tableau de bord</h1>
+      <p>Vue globale du circuit de traçabilité des décès.</p>
+    </div>
+  </header>
+
+  <div class="error" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </div>
+
+  <section class="stats-grid" *ngIf="stats">
+    <div class="stat-card">
+      <span>Total dossiers</span>
+      <strong>{{ stats.totalDossiers }}</strong>
+      <p>Tous les dossiers créés</p>
+    </div>
+
+    <div class="stat-card warning">
+      <span>En attente</span>
+      <strong>{{ stats.enAttenteVerification }}</strong>
+      <p>Validation surveillant général</p>
+    </div>
+
+    <div class="stat-card info">
+      <span>Prêts transfert</span>
+      <strong>{{ stats.pretPourTransfert }}</strong>
+      <p>Ambulancier notifié</p>
+    </div>
+
+    <div class="stat-card progress">
+      <span>En transfert</span>
+      <strong>{{ stats.enCoursTransfert }}</strong>
+      <p>Prise en charge confirmée</p>
+    </div>
+
+    <div class="stat-card success">
+      <span>Clôturés</span>
+      <strong>{{ stats.clotures }}</strong>
+      <p>Arrivée morgue confirmée</p>
+    </div>
+  </section>
+
+  <section class="workflow-card">
+    <h2>Circuit principal</h2>
+
+    <div class="workflow">
+      <div class="step">
+        <span>1</span>
+        <h3>BAF</h3>
+        <p>Création du dossier décès et association du code cadavre.</p>
+      </div>
+
+      <div class="line"></div>
+
+      <div class="step">
+        <span>2</span>
+        <h3>Surveillant général</h3>
+        <p>Scan du code et validation du certificat conforme.</p>
+      </div>
+
+      <div class="line"></div>
+
+      <div class="step">
+        <span>3</span>
+        <h3>Ambulancier</h3>
+        <p>Prise en charge, transfert et clôture du dossier.</p>
+      </div>
+    </div>
+  </section>
+</div>

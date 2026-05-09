@@ -1,0 +1,103 @@
+<div class="page">
+  <header class="header">
+    <div>
+      <h1>Espace BAF</h1>
+      <p>Ajouter un décès, rechercher le patient par IPP et associer un code cadavre.</p>
+    </div>
+  </header>
+
+  <section class="card">
+    <h2>1. Recherche du patient</h2>
+
+    <div class="form-row">
+      <div class="field">
+        <label>IPP du patient</label>
+        <input
+          type="text"
+          [(ngModel)]="ipp"
+          placeholder="Exemple : IP001"
+        />
+      </div>
+
+      <button type="button" (click)="rechercherPatient()">
+        Rechercher
+      </button>
+    </div>
+
+    <div class="error" *ngIf="errorMessage">
+      {{ errorMessage }}
+    </div>
+
+    <div class="success" *ngIf="successMessage">
+      {{ successMessage }}
+    </div>
+  </section>
+
+  <section class="card" *ngIf="patient">
+    <h2>2. Informations du patient</h2>
+
+    <div class="patient-grid">
+      <div>
+        <span>IPP</span>
+        <strong>{{ patient.ipp }}</strong>
+      </div>
+
+      <div>
+        <span>Nom</span>
+        <strong>{{ patient.nom }}</strong>
+      </div>
+
+      <div>
+        <span>Prénom</span>
+        <strong>{{ patient.prenom }}</strong>
+      </div>
+
+      <div>
+        <span>Date de naissance</span>
+        <strong>{{ patient.dateNaissance }}</strong>
+      </div>
+
+      <div>
+        <span>Sexe</span>
+        <strong>{{ patient.sexe }}</strong>
+      </div>
+
+      <div>
+        <span>Service d’origine</span>
+        <strong>{{ patient.serviceOrigine }}</strong>
+      </div>
+
+      <div>
+        <span>Numéro admission</span>
+        <strong>{{ patient.numeroAdmission }}</strong>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" *ngIf="patient">
+    <h2>3. Association du code cadavre</h2>
+
+    <div class="form-row">
+      <div class="field">
+        <label>Code cadavre</label>
+        <input
+          type="text"
+          [(ngModel)]="codeCadavre"
+          placeholder="Exemple : CAD-2026-0002"
+        />
+      </div>
+
+      <button type="button" (click)="creerDossier()">
+        Créer le dossier décès
+      </button>
+    </div>
+  </section>
+
+  <section class="card result" *ngIf="dossierCree">
+    <h2>Dossier créé</h2>
+
+    <p><strong>Référence :</strong> {{ dossierCree.referenceDossier }}</p>
+    <p><strong>Code cadavre :</strong> {{ dossierCree.codeCadavre }}</p>
+    <p><strong>Statut :</strong> {{ dossierCree.statut }}</p>
+  </section>
+</div>

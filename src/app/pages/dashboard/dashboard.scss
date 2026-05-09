@@ -1,0 +1,153 @@
+.page {
+  min-height: calc(100vh - 130px);
+}
+
+.header {
+  background: linear-gradient(135deg, #143a63, #0f7fa8);
+  color: white;
+  padding: 24px;
+  border-radius: 18px;
+  margin-bottom: 24px;
+
+  h1 {
+    margin: 0 0 8px;
+    font-size: 32px;
+  }
+
+  p {
+    margin: 0;
+    opacity: 0.9;
+  }
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  background: white;
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  border-top: 5px solid #143a63;
+
+  span {
+    color: #64748b;
+    font-weight: 700;
+    font-size: 14px;
+  }
+
+  strong {
+    display: block;
+    font-size: 38px;
+    color: #143a63;
+    margin: 10px 0;
+  }
+
+  p {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+  }
+}
+
+.warning {
+  border-top-color: #f97316;
+}
+
+.info {
+  border-top-color: #2563eb;
+}
+
+.progress {
+  border-top-color: #d97706;
+}
+
+.success {
+  border-top-color: #16a34a;
+}
+
+.workflow-card {
+  background: white;
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+
+  h2 {
+    margin-top: 0;
+    color: #143a63;
+  }
+}
+
+.workflow {
+  display: grid;
+  grid-template-columns: 1fr 60px 1fr 60px 1fr;
+  align-items: center;
+  gap: 10px;
+}
+
+.step {
+  background: #f8fafc;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 18px;
+
+  span {
+    width: 36px;
+    height: 36px;
+    background: #143a63;
+    color: white;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+  }
+
+  h3 {
+    color: #143a63;
+    margin-bottom: 6px;
+  }
+
+  p {
+    color: #475569;
+    margin-bottom: 0;
+  }
+}
+
+.line {
+  height: 3px;
+  background: linear-gradient(90deg, #143a63, #0f7fa8);
+  border-radius: 999px;
+}
+
+.error {
+  background: #fee2e2;
+  color: #b91c1c;
+  padding: 14px;
+  border-radius: 12px;
+  font-weight: 700;
+}
+
+@media (max-width: 1100px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .workflow {
+    grid-template-columns: 1fr;
+  }
+
+  .line {
+    display: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
