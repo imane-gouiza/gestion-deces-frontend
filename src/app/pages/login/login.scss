@@ -1,98 +1,313 @@
 .login-page {
   min-height: 100vh;
-  background: linear-gradient(135deg, #143a63, #0f7fa8);
+  background: #eef4f7;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 24px;
+  padding: 30px;
+  font-family: Arial, sans-serif;
 }
 
 .login-card {
   width: 100%;
-  max-width: 460px;
-  background: #ffffff;
-  border-radius: 24px;
-  padding: 38px;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+  max-width: 1080px;
+  min-height: 620px;
+  background: white;
+  border-radius: 28px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  box-shadow: 0 24px 70px rgba(15, 23, 42, 0.14);
 }
 
-.logo-circle {
-  width: 82px;
-  height: 82px;
-  background: #143a63;
+.left-panel {
+  position: relative;
+  background: linear-gradient(180deg, #06182d, #020b16);
+  overflow: hidden;
+}
+
+.cemetery-scene {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 620px;
+  background:
+    radial-gradient(circle at 50% 38%, rgba(67, 110, 145, 0.28), transparent 30%),
+    linear-gradient(180deg, #061c35 0%, #041426 55%, #010812 100%);
+}
+
+.cemetery-scene::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.06), transparent 24%),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.25), transparent 45%, rgba(0, 0, 0, 0.22));
+}
+
+.moon {
+  position: absolute;
+  top: 70px;
+  right: 90px;
+  width: 86px;
+  height: 86px;
   border-radius: 50%;
-  margin: 0 auto 20px;
+  background: rgba(214, 230, 242, 0.12);
+  box-shadow: 0 0 70px rgba(155, 190, 220, 0.18);
 }
 
-h1 {
-  text-align: center;
+.mist {
+  position: absolute;
+  left: -10%;
+  width: 120%;
+  height: 90px;
+  background: rgba(166, 195, 215, 0.08);
+  filter: blur(22px);
+  border-radius: 50%;
+}
+
+.mist-1 {
+  top: 280px;
+}
+
+.mist-2 {
+  bottom: 120px;
+}
+
+.tree {
+  position: absolute;
+  bottom: 210px;
+  width: 170px;
+  height: 320px;
+  opacity: 0.25;
+}
+
+.tree::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 75px;
+  width: 14px;
+  height: 270px;
+  background: #010812;
+  border-radius: 20px;
+}
+
+.tree::after {
+  content: "";
+  position: absolute;
+  top: 20px;
+  left: 30px;
+  width: 120px;
+  height: 130px;
+  border-top: 8px solid #010812;
+  border-left: 6px solid #010812;
+  transform: rotate(-20deg);
+  border-radius: 50%;
+}
+
+.tree-left {
+  left: -40px;
+}
+
+.tree-right {
+  right: -55px;
+  transform: scaleX(-1);
+}
+
+.grave {
+  position: absolute;
+  background: linear-gradient(160deg, #18283a, #07111e);
+  border: 1px solid rgba(130, 160, 185, 0.12);
+  box-shadow: 0 25px 45px rgba(0, 0, 0, 0.4);
+}
+
+.main-grave {
+  width: 170px;
+  height: 250px;
+  left: 50%;
+  bottom: 150px;
+  transform: translateX(-50%);
+  border-radius: 85px 85px 12px 12px;
+}
+
+.main-grave::after {
+  content: "";
+  position: absolute;
+  left: -36px;
+  right: -36px;
+  bottom: -28px;
+  height: 36px;
+  background: #07111e;
+  border-radius: 8px;
+}
+
+.grave-back {
+  width: 72px;
+  height: 120px;
+  bottom: 165px;
+  opacity: 0.45;
+  border-radius: 36px 36px 8px 8px;
+}
+
+.grave-1 {
+  left: 95px;
+}
+
+.grave-2 {
+  right: 90px;
+}
+
+.flowers {
+  position: absolute;
+  left: 50%;
+  bottom: 135px;
+  transform: translateX(20px);
+  display: flex;
+  gap: 8px;
+}
+
+.flowers span {
+  width: 22px;
+  height: 38px;
+  border-radius: 50% 50% 45% 45%;
+  background: rgba(226, 232, 240, 0.55);
+  transform: rotate(20deg);
+}
+
+.flowers span:nth-child(2) {
+  transform: translateY(-10px);
+}
+
+.flowers span:nth-child(3) {
+  transform: rotate(-20deg);
+}
+
+.lantern {
+  position: absolute;
+  left: 130px;
+  bottom: 120px;
+  width: 76px;
+  height: 120px;
+}
+
+.lantern-top {
+  width: 42px;
+  height: 18px;
+  border: 4px solid #101827;
+  border-bottom: none;
+  border-radius: 40px 40px 0 0;
+  margin: 0 auto;
+}
+
+.lantern-body {
+  position: relative;
+  height: 92px;
+  border-radius: 12px;
+  background: rgba(8, 16, 28, 0.9);
+  border: 3px solid #111827;
+  box-shadow: 0 0 36px rgba(245, 158, 11, 0.3);
+}
+
+.flame {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  width: 18px;
+  height: 36px;
+  background: linear-gradient(180deg, #fff7cc, #f59e0b);
+  border-radius: 50% 50% 45% 45%;
+  transform: translateX(-50%);
+  box-shadow: 0 0 30px rgba(245, 158, 11, 0.8);
+}
+
+.right-panel {
+  padding: 76px 68px;
+  background: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.right-panel h2 {
   margin: 0;
-  color: #143a63;
-  font-size: 30px;
+  color: #071b36;
+  font-size: 44px;
+  font-weight: 900;
 }
 
-p {
-  text-align: center;
-  color: #6b7280;
-  margin-bottom: 30px;
+.subtitle {
+  margin: 16px 0 46px;
+  color: #64748b;
+  font-size: 18px;
 }
 
 form {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 16px;
 }
 
 label {
-  font-weight: 700;
-  color: #1f2937;
+  color: #0f172a;
+  font-size: 16px;
+  font-weight: 900;
 }
 
 input {
-  height: 48px;
-  border: 1px solid #d1d5db;
-  border-radius: 12px;
-  padding: 0 14px;
-  font-size: 15px;
+  height: 58px;
+  border: 1px solid #d7e0ea;
+  border-radius: 14px;
+  padding: 0 20px;
+  font-size: 17px;
   outline: none;
+  background: white;
 }
 
 input:focus {
-  border-color: #0f7fa8;
-  box-shadow: 0 0 0 3px rgba(15, 127, 168, 0.16);
+  border-color: #071b36;
+  box-shadow: 0 0 0 4px rgba(7, 27, 54, 0.08);
 }
 
 button {
-  height: 50px;
+  height: 60px;
   border: none;
-  border-radius: 12px;
-  background: #143a63;
+  border-radius: 14px;
+  background: #071b36;
   color: white;
-  font-weight: 800;
-  font-size: 16px;
+  font-size: 18px;
+  font-weight: 900;
   cursor: pointer;
-  margin-top: 10px;
+  margin-top: 18px;
+  box-shadow: 0 16px 32px rgba(7, 27, 54, 0.22);
 }
 
 button:hover {
-  background: #0f7fa8;
+  background: #0b2447;
 }
 
 .error {
   background: #fee2e2;
   color: #b91c1c;
-  padding: 12px;
-  border-radius: 10px;
-  font-weight: 600;
+  padding: 13px;
+  border-radius: 12px;
+  font-weight: 700;
 }
 
-.demo {
-  margin-top: 24px;
-  padding-top: 18px;
-  border-top: 1px solid #e5e7eb;
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  color: #4b5563;
-  font-size: 13px;
+@media (max-width: 850px) {
+  .login-card {
+    grid-template-columns: 1fr;
+  }
+
+  .cemetery-scene {
+    min-height: 360px;
+  }
+
+  .right-panel {
+    padding: 42px 28px;
+  }
+
+  .right-panel h2 {
+    font-size: 34px;
+  }
 }

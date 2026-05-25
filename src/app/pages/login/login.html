@@ -1,41 +1,69 @@
 <div class="login-page">
   <div class="login-card">
-    <div class="logo-circle"></div>
 
-    <h1>Circuit Décès CHU</h1>
-    <p>Plateforme de suivi et de traçabilité</p>
+    <div class="left-panel">
+      <div class="cemetery-scene">
+        <div class="moon"></div>
+        <div class="mist mist-1"></div>
+        <div class="mist mist-2"></div>
 
-    <form (ngSubmit)="login()">
-      <label>Email</label>
-      <input
-        type="email"
-        name="email"
-        [(ngModel)]="email"
-        placeholder="ex: baf@chu.ma"
-        required
-      />
+        <div class="tree tree-left"></div>
+        <div class="tree tree-right"></div>
 
-      <label>Mot de passe</label>
-      <input
-        type="password"
-        name="password"
-        [(ngModel)]="password"
-        placeholder="Votre mot de passe"
-        required
-      />
+        <div class="grave grave-back grave-1"></div>
+        <div class="grave grave-back grave-2"></div>
+        <div class="grave main-grave"></div>
 
-      <div class="error" *ngIf="errorMessage">
-        {{ errorMessage }}
+        <div class="flowers">
+          <span></span><span></span><span></span>
+        </div>
+
+        <div class="lantern">
+          <div class="lantern-top"></div>
+          <div class="lantern-body">
+            <div class="flame"></div>
+          </div>
+        </div>
       </div>
-
-      <button type="submit">Se connecter</button>
-    </form>
-
-    <div class="demo">
-      <strong>Comptes de test</strong>
-      <span>BAF : baf@chu.ma / baf123</span>
-      <span>Surveillant : surveillant@chu.ma / surveillant123</span>
-      <span>Ambulancier : ambulancier@chu.ma / ambulancier123</span>
     </div>
+
+    <div class="right-panel">
+      <h2>Connexion</h2>
+
+      <p class="subtitle">
+        Accédez à votre espace sécurisé
+      </p>
+
+      <form (ngSubmit)="login()" autocomplete="off">
+        <label>Email</label>
+        <input
+          type="email"
+          name="loginEmail"
+          [(ngModel)]="email"
+          placeholder="Entrez votre email"
+          autocomplete="off"
+          required
+        />
+
+        <label>Mot de passe</label>
+        <input
+          type="password"
+          name="loginPassword"
+          [(ngModel)]="password"
+          placeholder="Entrez votre mot de passe"
+          autocomplete="new-password"
+          required
+        />
+
+        <div class="error" *ngIf="errorMessage">
+          {{ errorMessage }}
+        </div>
+
+        <button type="submit">
+          Se connecter
+        </button>
+      </form>
+    </div>
+
   </div>
 </div>

@@ -1,103 +1,118 @@
-<div class="page">
-  <header class="header">
-    <div>
-      <h1>Espace BAF</h1>
-      <p>Ajouter un décès, rechercher le patient par IPP et associer un code cadavre.</p>
+<div class="baf-page">
+
+  <section class="hero-card">
+    <div class="hero-left">
+      <div class="hero-icon">🩺</div>
+      <div>
+        <h1>Espace BAF</h1>
+        <p>Ajouter un décès, rechercher un patient et associer un code cadavre.</p>
+      </div>
     </div>
-  </header>
+    <button class="hero-btn" (click)="ouvrirFormulaire()">
+      + Nouveau dossier
+    </button>
+  </section>
 
-  <section class="card">
-    <h2>1. Recherche du patient</h2>
+  <section class="content-card" *ngIf="afficherFormulaire">
+    <div class="section-title">
+      <h2>Recherche du patient</h2>
+      <p>Rechercher un patient par IPP hospitalier.</p>
+    </div>
 
-    <div class="form-row">
+    <div class="search-row">
       <div class="field">
         <label>IPP du patient</label>
-        <input
-          type="text"
-          [(ngModel)]="ipp"
-          placeholder="Exemple : IP001"
-        />
+        <input type="text" [(ngModel)]="ipp" placeholder="Exemple : IP001" />
       </div>
-
-      <button type="button" (click)="rechercherPatient()">
+      <button type="button" class="primary-btn" (click)="rechercherPatient()">
         Rechercher
       </button>
     </div>
 
-    <div class="error" *ngIf="errorMessage">
-      {{ errorMessage }}
-    </div>
-
-    <div class="success" *ngIf="successMessage">
-      {{ successMessage }}
-    </div>
+    <div class="error" *ngIf="errorMessage">{{ errorMessage }}</div>
+    <div class="success" *ngIf="successMessage">{{ successMessage }}</div>
   </section>
 
-  <section class="card" *ngIf="patient">
-    <h2>2. Informations du patient</h2>
+  <section class="content-card" *ngIf="afficherFormulaire && patient">
+    <div class="section-title">
+      <h2>Informations patient</h2>
+      <p>Données récupérées depuis le dossier hospitalier.</p>
+    </div>
 
     <div class="patient-grid">
-      <div>
+      <div class="patient-item">
         <span>IPP</span>
         <strong>{{ patient.ipp }}</strong>
       </div>
-
-      <div>
+      <div class="patient-item">
         <span>Nom</span>
         <strong>{{ patient.nom }}</strong>
       </div>
-
-      <div>
+      <div class="patient-item">
         <span>Prénom</span>
         <strong>{{ patient.prenom }}</strong>
       </div>
-
-      <div>
-        <span>Date de naissance</span>
+      <div class="patient-item">
+        <span>Date naissance</span>
         <strong>{{ patient.dateNaissance }}</strong>
       </div>
-
-      <div>
+      <div class="patient-item">
         <span>Sexe</span>
         <strong>{{ patient.sexe }}</strong>
       </div>
-
-      <div>
-        <span>Service d’origine</span>
+      <div class="patient-item">
+        <span>Service</span>
         <strong>{{ patient.serviceOrigine }}</strong>
       </div>
-
-      <div>
-        <span>Numéro admission</span>
+      <div class="patient-item">
+        <span>Admission</span>
         <strong>{{ patient.numeroAdmission }}</strong>
       </div>
     </div>
   </section>
 
-  <section class="card" *ngIf="patient">
-    <h2>3. Association du code cadavre</h2>
+  <section class="content-card" *ngIf="afficherFormulaire && patient && !dossierExistant">
+    <div class="section-title">
+      <h2>Création dossier décès</h2>
+      <p>Saisir le numéro d'ordre et le code cadavre.</p>
+    </div>
 
-    <div class="form-row">
+    <div class="search-row">
+
+      <!-- ✅ AJOUT : numéro d'ordre -->
+      <div class="field">
+        <label>Numéro d'ordre</label>
+        <input
+          type="text"
+          [(ngModel)]="numeroOrdre"
+          placeholder="Exemple : 001"
+        />
+      </div>
+
       <div class="field">
         <label>Code cadavre</label>
         <input
           type="text"
           [(ngModel)]="codeCadavre"
-          placeholder="Exemple : CAD-2026-0002"
+          placeholder="Exemple : CAD-2026-001"
         />
       </div>
 
-      <button type="button" (click)="creerDossier()">
-        Créer le dossier décès
+      <button type="button" class="green-btn" (click)="creerDossier()">
+        Créer dossier
       </button>
     </div>
   </section>
 
-  <section class="card result" *ngIf="dossierCree">
-    <h2>Dossier créé</h2>
-
-    <p><strong>Référence :</strong> {{ dossierCree.referenceDossier }}</p>
-    <p><strong>Code cadavre :</strong> {{ dossierCree.codeCadavre }}</p>
-    <p><strong>Statut :</strong> {{ dossierCree.statut }}</p>
+  <section class="result-card" *ngIf="dossierCree">
+    <div class="result-icon">✓</div>
+    <div>
+      <h2>Dossier créé avec succès</h2>
+      <p><strong>Référence :</strong> {{ dossierCree.referenceDossier }}</p>
+      <p><strong>N° d'ordre :</strong> {{ dossierCree.numeroOrdre }}</p>
+      <p><strong>Code cadavre :</strong> {{ dossierCree.codeCadavre }}</p>
+      <p><strong>Statut :</strong> {{ dossierCree.statut }}</p>
+    </div>
   </section>
+
 </div>

@@ -3,7 +3,6 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
 export interface Patient {
-  id: number;
   ipp: string;
   nom: string;
   prenom: string;
@@ -12,6 +11,8 @@ export interface Patient {
   serviceOrigine: string;
   numeroAdmission: string;
 }
+
+export type PatientResponseDto = Patient;
 
 @Injectable({
   providedIn: 'root'

@@ -15,12 +15,15 @@ import { AuthService } from '../../services/auth';
 export class BafDashboard {
   ipp = '';
   codeCadavre = '';
+  numeroOrdre = '';
 
   patient: Patient | null = null;
   dossierCree: DossierDeces | null = null;
+  dossierExistant: DossierDeces | null = null;
 
   errorMessage = '';
   successMessage = '';
+  afficherFormulaire = false;
 
   constructor(
     private patientService: PatientService,
@@ -28,11 +31,24 @@ export class BafDashboard {
     private authService: AuthService
   ) {}
 
+  ouvrirFormulaire(): void {
+    this.afficherFormulaire = true;
+    this.ipp = '';
+    this.codeCadavre = '';
+    this.numeroOrdre = '';
+    this.patient = null;
+    this.dossierCree = null;
+    this.dossierExistant = null;
+    this.errorMessage = '';
+    this.successMessage = '';
+  }
+
   rechercherPatient(): void {
     this.errorMessage = '';
     this.successMessage = '';
     this.patient = null;
     this.dossierCree = null;
+    this.dossierExistant = null;
 
     if (!this.ipp.trim()) {
       this.errorMessage = 'Veuillez saisir l’IPP du patient.';
@@ -42,6 +58,22 @@ export class BafDashboard {
     this.patientService.getPatientByIpp(this.ipp).subscribe({
       next: (patient) => {
         this.patient = patient;
+
+        this.dossierService.getAllDossiers().subscribe({
+          next: (dossiers) => {
+            const existant = dossiers.find(d => d.patient.ipp === this.ipp);
+
+            if (existant) {
+              this.dossierExistant = existant;
+              this.errorMessage =
+                'Ce patient (IPP : ' +
+                this.ipp +
+                ') possède déjà un dossier — N° ordre : ' +
+                existant.numeroOrdre;
+            }
+          },
+          error: () => {}
+        });
       },
       error: () => {
         this.errorMessage = 'Patient introuvable.';
@@ -55,6 +87,18 @@ export class BafDashboard {
 
     if (!this.patient) {
       this.errorMessage = 'Veuillez rechercher un patient avant de créer le dossier.';
+      return;
+    }
+
+    if (this.dossierExistant) {
+      this.errorMessage =
+        'Ce patient possède déjà un dossier — N° ordre : ' +
+        this.dossierExistant.numeroOrdre;
+      return;
+    }
+
+    if (!this.numeroOrdre.trim()) {
+      this.errorMessage = 'Veuillez saisir le numéro d’ordre.';
       return;
     }
 
@@ -73,14 +117,19 @@ export class BafDashboard {
     this.dossierService.createDossier({
       ipp: this.patient.ipp,
       codeCadavre: this.codeCadavre,
-      emailAgentBaf: user.email
+      emailAgentBaf: user.email,
+      numeroOrdre: this.numeroOrdre
     }).subscribe({
       next: (dossier) => {
         this.dossierCree = dossier;
         this.successMessage = 'Dossier décès créé avec succès.';
+        this.afficherFormulaire = false;
       },
       error: (err) => {
-        this.errorMessage = err.error?.message || 'Erreur lors de la création du dossier.';
+        this.errorMessage =
+          err.error?.message ||
+          err.error ||
+          'Erreur lors de la création du dossier.';
       }
     });
   }

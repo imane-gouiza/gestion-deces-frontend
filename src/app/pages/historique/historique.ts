@@ -16,7 +16,6 @@ export class Historique implements OnInit {
 
   filtreStatut = 'TOUS';
   recherche = '';
-
   errorMessage = '';
 
   statuts = [

@@ -1,12 +1,14 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { ZXingScannerModule } from '@zxing/ngx-scanner';
+import { BarcodeFormat } from '@zxing/library';
 import { DossierDeces, DossierService } from '../../services/dossier';
 
 @Component({
   selector: 'app-ambulancier-dashboard',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, ZXingScannerModule],
   templateUrl: './ambulancier-dashboard.html',
   styleUrl: './ambulancier-dashboard.scss'
 })
@@ -20,6 +22,23 @@ export class AmbulancierDashboard implements OnInit {
   dossierPrisEnCharge: DossierDeces | null = null;
   dossierCloture: DossierDeces | null = null;
 
+  dossierSelectionnePret: DossierDeces | null = null;
+  dossierSelectionneEnCours: DossierDeces | null = null;
+
+  scanActif = false;
+  scanCible: 'PRISE_EN_CHARGE' | 'ARRIVEE_MORGUE' | null = null;
+
+  formats = [
+    BarcodeFormat.QR_CODE,
+    BarcodeFormat.CODE_128,
+    BarcodeFormat.CODE_39,
+    BarcodeFormat.EAN_13
+  ];
+
+  errorPriseEnCharge = '';
+  successPriseEnCharge = '';
+  errorArriveeMorgue = '';
+  successArriveeMorgue = '';
   errorMessage = '';
   successMessage = '';
 
@@ -35,7 +54,7 @@ export class AmbulancierDashboard implements OnInit {
         this.dossiersPrets = data;
       },
       error: () => {
-        this.errorMessage = 'Erreur lors du chargement des dossiers prêts pour transfert.';
+        this.errorMessage = 'Erreur lors du chargement des dossiers prêts.';
       }
     });
 
@@ -44,54 +63,107 @@ export class AmbulancierDashboard implements OnInit {
         this.dossiersEnCours = data;
       },
       error: () => {
-        this.errorMessage = 'Erreur lors du chargement des dossiers en cours de transfert.';
+        this.errorMessage = 'Erreur lors du chargement des dossiers en cours.';
       }
     });
   }
 
-  confirmerPriseEnCharge(): void {
+  selectionnerPret(dossier: DossierDeces): void {
+    this.dossierSelectionnePret = dossier;
+    this.codePriseEnCharge = dossier.codeCadavre;
+    this.errorPriseEnCharge = '';
+    this.successPriseEnCharge = '';
+    this.dossierPrisEnCharge = null;
+  }
+
+  selectionnerEnCours(dossier: DossierDeces): void {
+    this.dossierSelectionneEnCours = dossier;
+    this.codeArriveeMorgue = dossier.codeCadavre;
+    this.errorArriveeMorgue = '';
+    this.successArriveeMorgue = '';
+    this.dossierCloture = null;
+  }
+
+  ouvrirScanner(cible: 'PRISE_EN_CHARGE' | 'ARRIVEE_MORGUE'): void {
+    this.scanCible = cible;
+    this.scanActif = true;
     this.errorMessage = '';
     this.successMessage = '';
+  }
+
+  fermerScanner(): void {
+    this.scanActif = false;
+    this.scanCible = null;
+  }
+
+  onScanSuccess(result: string): void {
+    const code = (result || '').trim();
+    this.scanActif = false;
+
+    if (!code.startsWith('CAD-')) {
+      this.errorMessage = 'QR invalide. Exemple : CAD-2026-QR1';
+      this.scanCible = null;
+      return;
+    }
+
+    if (this.scanCible === 'PRISE_EN_CHARGE') {
+      this.codePriseEnCharge = code;
+    }
+
+    if (this.scanCible === 'ARRIVEE_MORGUE') {
+      this.codeArriveeMorgue = code;
+    }
+
+    this.scanCible = null;
+  }
+
+  confirmerPriseEnCharge(): void {
+    this.errorPriseEnCharge = '';
+    this.successPriseEnCharge = '';
     this.dossierPrisEnCharge = null;
-    this.dossierCloture = null;
 
     if (!this.codePriseEnCharge.trim()) {
-      this.errorMessage = 'Veuillez saisir ou scanner le code cadavre.';
+      this.errorPriseEnCharge = 'Veuillez saisir ou cliquer sur un dossier.';
       return;
     }
 
     this.dossierService.confirmerPriseEnCharge(this.codePriseEnCharge).subscribe({
       next: (dossier) => {
         this.dossierPrisEnCharge = dossier;
-        this.successMessage = 'Prise en charge confirmée avec succès.';
+        this.successPriseEnCharge = 'Prise en charge confirmée avec succès.';
         this.codePriseEnCharge = '';
+        this.dossierSelectionnePret = null;
         this.chargerDossiers();
       },
       error: (err) => {
-        this.errorMessage = err.error?.message || 'Impossible de confirmer la prise en charge.';
+        this.errorPriseEnCharge =
+          err.error?.message || 'Impossible de confirmer la prise en charge.';
       }
     });
   }
 
   confirmerArriveeMorgue(): void {
-    this.errorMessage = '';
-    this.successMessage = '';
+    this.errorArriveeMorgue = '';
+    this.successArriveeMorgue = '';
     this.dossierCloture = null;
 
     if (!this.codeArriveeMorgue.trim()) {
-      this.errorMessage = 'Veuillez saisir ou scanner le code cadavre.';
+      this.errorArriveeMorgue = 'Veuillez saisir ou cliquer sur un dossier.';
       return;
     }
 
     this.dossierService.confirmerArriveeMorgue(this.codeArriveeMorgue).subscribe({
       next: (dossier) => {
         this.dossierCloture = dossier;
-        this.successMessage = 'Arrivée à la morgue confirmée. Le dossier est clôturé.';
+        this.successArriveeMorgue =
+          'Arrivée à la morgue confirmée. Le dossier est clôturé.';
         this.codeArriveeMorgue = '';
+        this.dossierSelectionneEnCours = null;
         this.chargerDossiers();
       },
       error: (err) => {
-        this.errorMessage = err.error?.message || 'Impossible de confirmer l’arrivée à la morgue.';
+        this.errorArriveeMorgue =
+          err.error?.message || 'Impossible de confirmer l’arrivée à la morgue.';
       }
     });
   }

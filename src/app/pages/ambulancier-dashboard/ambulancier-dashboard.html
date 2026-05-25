@@ -2,12 +2,13 @@
   <header class="header">
     <div>
       <h1>Espace Ambulancier</h1>
-      <p>Prise en charge des dossiers prêts pour transfert et confirmation d’arrivée à la morgue.</p>
+      <p>Prise en charge des dossiers prêts pour transfert et confirmation d'arrivée à la morgue.</p>
     </div>
   </header>
 
   <section class="card">
     <h2>Dossiers prêts pour transfert</h2>
+    <p class="hint">Cliquez sur une ligne pour remplir automatiquement le code cadavre.</p>
 
     <div class="empty" *ngIf="dossiersPrets.length === 0">
       Aucun dossier prêt pour transfert pour le moment.
@@ -17,7 +18,7 @@
       <table>
         <thead>
           <tr>
-            <th>Référence</th>
+            <th>N° Ordre</th>
             <th>IPP</th>
             <th>Patient</th>
             <th>Service</th>
@@ -25,17 +26,18 @@
             <th>Statut</th>
           </tr>
         </thead>
-
         <tbody>
-          <tr *ngFor="let dossier of dossiersPrets">
-            <td>{{ dossier.referenceDossier }}</td>
+          <tr
+            *ngFor="let dossier of dossiersPrets"
+            (click)="selectionnerPret(dossier)"
+            [class.selected]="dossierSelectionnePret?.id === dossier.id">
+            <!-- ✅ CORRECTION : numeroOrdre بدل referenceDossier -->
+            <td><strong>{{ dossier.numeroOrdre || dossier.referenceDossier }}</strong></td>
             <td>{{ dossier.patient.ipp }}</td>
             <td>{{ dossier.patient.nom }} {{ dossier.patient.prenom }}</td>
             <td>{{ dossier.patient.serviceOrigine }}</td>
             <td>{{ dossier.codeCadavre }}</td>
-            <td>
-              <span class="badge ready">{{ dossier.statut }}</span>
-            </td>
+            <td><span class="badge ready">{{ dossier.statut }}</span></td>
           </tr>
         </tbody>
       </table>
@@ -44,26 +46,24 @@
 
   <section class="card">
     <h2>1. Confirmer la prise en charge</h2>
-    <p class="hint">Le scan est simulé par la saisie manuelle du code cadavre.</p>
+    <p class="hint">Cliquez sur un dossier ci-dessus ou saisissez le code manuellement.</p>
 
     <div class="form-row">
       <div class="field">
         <label>Code cadavre</label>
-        <input
-          type="text"
-          [(ngModel)]="codePriseEnCharge"
-          placeholder="Exemple : CAD-2026-0002"
-        />
+        <input type="text" [(ngModel)]="codePriseEnCharge" placeholder="Cliquez sur un dossier ou saisissez le code" />
       </div>
-
-      <button type="button" (click)="confirmerPriseEnCharge()">
-        Confirmer prise en charge
-      </button>
+      <button type="button" (click)="ouvrirScanner('PRISE_EN_CHARGE')">Scanner le code</button>
+      <button type="button" (click)="confirmerPriseEnCharge()">Confirmer prise en charge</button>
     </div>
+
+    <div class="error" *ngIf="errorPriseEnCharge">{{ errorPriseEnCharge }}</div>
+    <div class="success" *ngIf="successPriseEnCharge">{{ successPriseEnCharge }}</div>
   </section>
 
   <section class="card">
     <h2>Dossiers en cours de transfert</h2>
+    <p class="hint">Cliquez sur une ligne pour remplir automatiquement le code cadavre.</p>
 
     <div class="empty" *ngIf="dossiersEnCours.length === 0">
       Aucun dossier en cours de transfert.
@@ -73,23 +73,24 @@
       <table>
         <thead>
           <tr>
-            <th>Référence</th>
+            <th>N° Ordre</th>
             <th>Patient</th>
             <th>Service</th>
             <th>Code cadavre</th>
             <th>Statut</th>
           </tr>
         </thead>
-
         <tbody>
-          <tr *ngFor="let dossier of dossiersEnCours">
-            <td>{{ dossier.referenceDossier }}</td>
+          <tr
+            *ngFor="let dossier of dossiersEnCours"
+            (click)="selectionnerEnCours(dossier)"
+            [class.selected]="dossierSelectionneEnCours?.id === dossier.id">
+            <!-- ✅ CORRECTION : numeroOrdre بدل referenceDossier -->
+            <td><strong>{{ dossier.numeroOrdre || dossier.referenceDossier }}</strong></td>
             <td>{{ dossier.patient.nom }} {{ dossier.patient.prenom }}</td>
             <td>{{ dossier.patient.serviceOrigine }}</td>
             <td>{{ dossier.codeCadavre }}</td>
-            <td>
-              <span class="badge progress">{{ dossier.statut }}</span>
-            </td>
+            <td><span class="badge progress">{{ dossier.statut }}</span></td>
           </tr>
         </tbody>
       </table>
@@ -97,48 +98,45 @@
   </section>
 
   <section class="card">
-    <h2>2. Confirmer l’arrivée à la morgue</h2>
-    <p class="hint">Cette action clôture définitivement le dossier dans l’application.</p>
+    <h2>2. Confirmer l'arrivée à la morgue</h2>
+    <p class="hint">Cliquez sur un dossier en cours ci-dessus ou saisissez le code manuellement.</p>
 
     <div class="form-row">
       <div class="field">
         <label>Code cadavre</label>
-        <input
-          type="text"
-          [(ngModel)]="codeArriveeMorgue"
-          placeholder="Exemple : CAD-2026-0002"
-        />
+        <input type="text" [(ngModel)]="codeArriveeMorgue" placeholder="Cliquez sur un dossier ou saisissez le code" />
       </div>
-
-      <button type="button" (click)="confirmerArriveeMorgue()">
-        Confirmer arrivée morgue
-      </button>
+      <button type="button" (click)="ouvrirScanner('ARRIVEE_MORGUE')">Scanner le code</button>
+      <button type="button" (click)="confirmerArriveeMorgue()">Confirmer arrivée morgue</button>
     </div>
 
-    <div class="error" *ngIf="errorMessage">
-      {{ errorMessage }}
-    </div>
+    <div class="error" *ngIf="errorArriveeMorgue">{{ errorArriveeMorgue }}</div>
+    <div class="success" *ngIf="successArriveeMorgue">{{ successArriveeMorgue }}</div>
+  </section>
 
-    <div class="success" *ngIf="successMessage">
-      {{ successMessage }}
+  <section class="card scanner-box" *ngIf="scanActif">
+    <div class="scanner-header">
+      <strong>Scanner code cadavre</strong>
+      <button type="button" class="secondary" (click)="fermerScanner()">Fermer</button>
     </div>
+    <zxing-scanner [formats]="formats" [tryHarder]="true" (scanSuccess)="onScanSuccess($event)">
+    </zxing-scanner>
   </section>
 
   <section class="card result" *ngIf="dossierPrisEnCharge">
-    <h2>Prise en charge confirmée</h2>
-
-    <p><strong>Référence :</strong> {{ dossierPrisEnCharge.referenceDossier }}</p>
+    <h2>✅ Prise en charge confirmée</h2>
+    <p><strong>N° Ordre :</strong> {{ dossierPrisEnCharge.numeroOrdre || dossierPrisEnCharge.referenceDossier }}</p>
     <p><strong>Patient :</strong> {{ dossierPrisEnCharge.patient.nom }} {{ dossierPrisEnCharge.patient.prenom }}</p>
     <p><strong>Code cadavre :</strong> {{ dossierPrisEnCharge.codeCadavre }}</p>
     <p><strong>Nouveau statut :</strong> {{ dossierPrisEnCharge.statut }}</p>
   </section>
 
   <section class="card result final" *ngIf="dossierCloture">
-    <h2>Dossier clôturé</h2>
-
-    <p><strong>Référence :</strong> {{ dossierCloture.referenceDossier }}</p>
+    <h2>✅ Dossier clôturé</h2>
+    <p><strong>N° Ordre :</strong> {{ dossierCloture.numeroOrdre || dossierCloture.referenceDossier }}</p>
     <p><strong>Patient :</strong> {{ dossierCloture.patient.nom }} {{ dossierCloture.patient.prenom }}</p>
     <p><strong>Code cadavre :</strong> {{ dossierCloture.codeCadavre }}</p>
     <p><strong>Statut final :</strong> {{ dossierCloture.statut }}</p>
   </section>
+
 </div>

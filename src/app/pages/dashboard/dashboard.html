@@ -1,41 +1,48 @@
-<div class="page">
-  <header class="header">
+<div class="dashboard-page">
+  <section class="hero-card">
+    <div class="hero-icon">▦</div>
+
     <div>
       <h1>Tableau de bord</h1>
       <p>Vue globale du circuit de traçabilité des décès.</p>
     </div>
-  </header>
+  </section>
 
   <div class="error" *ngIf="errorMessage">
     {{ errorMessage }}
   </div>
 
   <section class="stats-grid" *ngIf="stats">
-    <div class="stat-card">
+    <div class="stat-card total">
+      <div class="stat-icon">▭</div>
       <span>Total dossiers</span>
       <strong>{{ stats.totalDossiers }}</strong>
       <p>Tous les dossiers créés</p>
     </div>
 
     <div class="stat-card warning">
+      <div class="stat-icon">◷</div>
       <span>En attente</span>
       <strong>{{ stats.enAttenteVerification }}</strong>
       <p>Validation surveillant général</p>
     </div>
 
     <div class="stat-card info">
+      <div class="stat-icon">🚑</div>
       <span>Prêts transfert</span>
       <strong>{{ stats.pretPourTransfert }}</strong>
       <p>Ambulancier notifié</p>
     </div>
 
     <div class="stat-card progress">
+      <div class="stat-icon">↔</div>
       <span>En transfert</span>
       <strong>{{ stats.enCoursTransfert }}</strong>
       <p>Prise en charge confirmée</p>
     </div>
 
     <div class="stat-card success">
+      <div class="stat-icon">✓</div>
       <span>Clôturés</span>
       <strong>{{ stats.clotures }}</strong>
       <p>Arrivée morgue confirmée</p>
@@ -43,27 +50,33 @@
   </section>
 
   <section class="workflow-card">
-    <h2>Circuit principal</h2>
+    <div class="section-title">
+      <div class="title-icon">▦</div>
+      <h2>Circuit principal</h2>
+    </div>
 
     <div class="workflow">
-      <div class="step">
-        <span>1</span>
+      <div class="step active">
+        <div class="step-number">1</div>
+        <div class="step-icon">▭</div>
         <h3>BAF</h3>
         <p>Création du dossier décès et association du code cadavre.</p>
       </div>
 
-      <div class="line"></div>
+      <div class="arrow">→</div>
 
       <div class="step">
-        <span>2</span>
+        <div class="step-number">2</div>
+        <div class="step-icon">👤</div>
         <h3>Surveillant général</h3>
         <p>Scan du code et validation du certificat conforme.</p>
       </div>
 
-      <div class="line"></div>
+      <div class="arrow">→</div>
 
       <div class="step">
-        <span>3</span>
+        <div class="step-number">3</div>
+        <div class="step-icon">🚑</div>
         <h3>Ambulancier</h3>
         <p>Prise en charge, transfert et clôture du dossier.</p>
       </div>

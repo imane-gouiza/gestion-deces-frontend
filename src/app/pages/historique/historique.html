@@ -1,20 +1,24 @@
-<div class="page">
-  <header class="header">
+<div class="historique-page">
+  <section class="hero-card">
+    <div class="hero-icon">📋</div>
     <div>
       <h1>Historique des dossiers</h1>
-      <p>Consultation et suivi global des dossiers décès traités dans l’application.</p>
+      <p>Consultation et suivi global des dossiers décès traités dans l'application.</p>
     </div>
-  </header>
+  </section>
 
   <section class="filters-card">
-    <div class="field">
+    <div class="field search-field">
       <label>Recherche</label>
-      <input
-        type="text"
-        [(ngModel)]="recherche"
-        (input)="appliquerFiltres()"
-        placeholder="Référence, IPP, patient, service ou code cadavre"
-      />
+      <div class="input-icon">
+        <input
+          type="text"
+          [(ngModel)]="recherche"
+          (input)="appliquerFiltres()"
+          placeholder="N° ordre, IPP, patient, service ou code cadavre"
+        />
+        <span>⌕</span>
+      </div>
     </div>
 
     <div class="field">
@@ -26,32 +30,38 @@
       </select>
     </div>
 
-    <button type="button" (click)="resetFiltres()">
-      Réinitialiser
+    <button type="button" class="reset-btn" (click)="resetFiltres()">
+      Réinitialiser ↻
     </button>
   </section>
 
-  <div class="error" *ngIf="errorMessage">
-    {{ errorMessage }}
-  </div>
+  <div class="error" *ngIf="errorMessage">{{ errorMessage }}</div>
 
   <section class="summary">
     <div class="summary-card">
-      <span>Total affiché</span>
-      <strong>{{ dossiersFiltres.length }}</strong>
+      <div class="summary-icon">📁</div>
+      <div>
+        <span>Total affiché</span>
+        <strong>{{ dossiersFiltres.length }}</strong>
+      </div>
     </div>
-
     <div class="summary-card">
-      <span>Total général</span>
-      <strong>{{ dossiers.length }}</strong>
+      <div class="summary-icon">📊</div>
+      <div>
+        <span>Total général</span>
+        <strong>{{ dossiers.length }}</strong>
+      </div>
     </div>
   </section>
 
   <section class="card">
     <div class="card-title">
-      <h2>Liste des dossiers</h2>
-      <button type="button" (click)="chargerDossiers()">
-        Actualiser
+      <div class="title-left">
+        <div class="title-icon">📋</div>
+        <h2>Liste des dossiers</h2>
+      </div>
+      <button type="button" class="refresh-btn" (click)="chargerDossiers()">
+        Actualiser ↻
       </button>
     </div>
 
@@ -63,7 +73,7 @@
       <table>
         <thead>
           <tr>
-            <th>Référence</th>
+            <th>N° Ordre</th>
             <th>IPP</th>
             <th>Patient</th>
             <th>Service</th>
@@ -73,10 +83,10 @@
             <th>Statut</th>
           </tr>
         </thead>
-
         <tbody>
           <tr *ngFor="let dossier of dossiersFiltres">
-            <td>{{ dossier.referenceDossier }}</td>
+            <!-- ✅ CORRECTION : numeroOrdre بدل referenceDossier -->
+            <td><strong>{{ dossier.numeroOrdre || dossier.referenceDossier }}</strong></td>
             <td>{{ dossier.patient.ipp }}</td>
             <td>{{ dossier.patient.nom }} {{ dossier.patient.prenom }}</td>
             <td>{{ dossier.patient.serviceOrigine }}</td>
@@ -91,6 +101,15 @@
           </tr>
         </tbody>
       </table>
+    </div>
+
+    <div class="pagination" *ngIf="dossiersFiltres.length > 0">
+      <span>Affichage de 1 à {{ dossiersFiltres.length }} sur {{ dossiersFiltres.length }} dossiers</span>
+      <div class="page-buttons">
+        <button type="button">‹</button>
+        <button type="button" class="current">1</button>
+        <button type="button">›</button>
+      </div>
     </div>
   </section>
 </div>

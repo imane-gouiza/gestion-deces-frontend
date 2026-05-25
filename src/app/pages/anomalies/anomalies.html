@@ -1,0 +1,160 @@
+<div class="anomalies-page">
+  <section class="info-card" *ngIf="peutCorriger()">
+    <div class="info-icon">⚠</div>
+    <div>
+      <h2>Espace BAF - Correction des anomalies</h2>
+      <p>Le BAF consulte les anomalies signalées, renseigne l'action corrective, modifie le code cadavre si nécessaire, puis valide la correction.</p>
+    </div>
+  </section>
+
+  <section class="info-card orange" *ngIf="peutSignaler()">
+    <div class="info-icon">＋</div>
+    <div>
+      <h2>Signaler une anomalie</h2>
+      <p>Cette action envoie automatiquement une notification au BAF.</p>
+    </div>
+  </section>
+
+  <section class="form-card" *ngIf="peutSignaler()">
+    <div class="form-grid">
+      <div class="field">
+        <label>Code cadavre</label>
+        <input type="text" [(ngModel)]="codeCadavre" placeholder="Exemple : CAD-2026-0010" />
+      </div>
+      <div class="field">
+        <label>Type d'anomalie</label>
+        <select [(ngModel)]="typeAnomalie">
+          <option value="">Choisir un type</option>
+          <option *ngFor="let type of types" [value]="type">{{ type }}</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Description</label>
+      <textarea rows="4" [(ngModel)]="description" placeholder="Décrire clairement le problème détecté"></textarea>
+    </div>
+
+    <button type="button" class="primary-btn" (click)="signalerAnomalie()">
+      Signaler anomalie
+    </button>
+  </section>
+
+  <div class="error" *ngIf="errorMessage">{{ errorMessage }}</div>
+  <div class="success" *ngIf="successMessage">{{ successMessage }}</div>
+
+  <section class="card">
+    <div class="card-header">
+      <h2>Liste des anomalies</h2>
+      <div class="actions">
+        <div class="search">
+          <input type="text" [(ngModel)]="recherche" (input)="appliquerFiltres()" placeholder="Rechercher une anomalie..." />
+          <span>⌕</span>
+        </div>
+        <button type="button" class="refresh-btn" (click)="chargerAnomalies()">Actualiser ↻</button>
+      </div>
+    </div>
+
+    <div class="filters">
+      <div class="field">
+        <label>Statut</label>
+        <select [(ngModel)]="filtreStatut" (change)="appliquerFiltres()">
+          <option value="TOUS">Tous</option>
+          <option value="OUVERTE">Ouverte</option>
+          <option value="CORRIGEE">Corrigée</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Type</label>
+        <select [(ngModel)]="filtreType" (change)="appliquerFiltres()">
+          <option value="TOUS">Tous</option>
+          <option *ngFor="let type of types" [value]="type">{{ type }}</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Signalée par</label>
+        <select [(ngModel)]="filtreRole" (change)="appliquerFiltres()">
+          <option value="TOUS">Tous</option>
+          <option value="SURVEILLANT_GENERAL">Surveillant général</option>
+          <option value="AMBULANCIER">Ambulancier</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="table-wrapper" *ngIf="anomaliesFiltres.length > 0">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>N° Ordre</th>
+            <th>Patient</th>
+            <th>Type d'anomalie</th>
+            <th>Signalée par</th>
+            <th>Date signalement</th>
+            <th>Statut</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let anomalie of anomaliesFiltres">
+            <td>#{{ anomalie.id }}</td>
+            <!-- ✅ CORRECTION : numeroOrdre بدل referenceDossier -->
+            <td><strong>{{ anomalie.dossier.numeroOrdre || anomalie.dossier.referenceDossier }}</strong></td>
+            <td>
+              <strong>{{ anomalie.dossier.patient.nom }} {{ anomalie.dossier.patient.prenom }}</strong>
+              <span>{{ anomalie.dossier.patient.ipp }}</span>
+            </td>
+            <td>
+              <strong>{{ anomalie.typeAnomalie }}</strong>
+              <span>{{ anomalie.description }}</span>
+            </td>
+            <td>{{ anomalie.signaleeParRole }}</td>
+            <td>{{ anomalie.dateSignalement | date:'dd/MM/yyyy HH:mm' }}</td>
+            <td>
+              <span class="badge" [class.done]="anomalie.statut === 'CORRIGEE'">
+                {{ anomalie.statut }}
+              </span>
+            </td>
+            <td>
+              <button
+                type="button"
+                class="small-btn"
+                *ngIf="peutCorriger() && anomalie.statut === 'OUVERTE'"
+                (click)="ouvrirCorrection(anomalie)">
+                Corriger
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="empty" *ngIf="anomaliesFiltres.length === 0">
+      <div class="empty-icon">📂</div>
+      <strong>Aucune anomalie enregistrée.</strong>
+      <span>Vous êtes à jour !</span>
+    </div>
+  </section>
+
+  <section class="modal-backdrop" *ngIf="anomalieSelectionnee">
+    <div class="modal">
+      <h2>Correction de l'anomalie</h2>
+      <p><strong>{{ anomalieSelectionnee.typeAnomalie }}</strong></p>
+
+      <div class="field">
+        <label>Action corrective réalisée par le BAF</label>
+        <textarea rows="4" [(ngModel)]="actionCorrective" placeholder="Décrire l'action corrective réalisée"></textarea>
+      </div>
+
+      <div class="field">
+        <label>Nouveau code cadavre si nécessaire</label>
+        <input type="text" [(ngModel)]="nouveauCodeCadavre" placeholder="Laisser vide si le code ne change pas" />
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="secondary-btn" (click)="annulerCorrection()">Annuler</button>
+        <button type="button" class="primary-btn" (click)="validerCorrection(anomalieSelectionnee)">Valider correction</button>
+      </div>
+    </div>
+  </section>
+</div>

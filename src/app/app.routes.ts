@@ -6,6 +6,7 @@ import { AmbulancierDashboard } from './pages/ambulancier-dashboard/ambulancier-
 import { Layout } from './components/layout/layout';
 import { Dashboard } from './pages/dashboard/dashboard';
 import { Historique } from './pages/historique/historique';
+import { Anomalies } from './pages/anomalies/anomalies';
 
 export const routes: Routes = [
   { path: 'login', component: Login },
@@ -14,6 +15,7 @@ export const routes: Routes = [
     path: '',
     component: Layout,
     children: [
+      { path: 'anomalies', component: Anomalies },
       { path: 'dashboard', component: Dashboard },
       { path: 'baf', component: BafDashboard },
       { path: 'surveillant', component: SurveillantDashboard },

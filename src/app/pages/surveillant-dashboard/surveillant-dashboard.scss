@@ -1,16 +1,17 @@
 .page {
   min-height: 100vh;
-  background: #f4f7fb;
+  background: #f3f7fb;
   padding: 28px;
   font-family: Arial, sans-serif;
 }
 
 .header {
-  background: linear-gradient(135deg, #143a63, #0f7fa8);
+  background: linear-gradient(135deg, #071b36, #0f766e);
   color: white;
-  padding: 24px;
-  border-radius: 18px;
+  padding: 26px;
+  border-radius: 22px;
   margin-bottom: 24px;
+  box-shadow: 0 16px 36px rgba(7, 27, 54, 0.16);
 
   h1 {
     margin: 0 0 8px;
@@ -25,14 +26,14 @@
 
 .card {
   background: white;
-  border-radius: 16px;
-  padding: 22px;
+  border-radius: 20px;
+  padding: 24px;
   margin-bottom: 18px;
-  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.07);
 
   h2 {
     margin-top: 0;
-    color: #143a63;
+    color: #071b36;
   }
 }
 
@@ -58,12 +59,12 @@ th {
 }
 
 .badge {
-  background: #fff7ed;
-  color: #c2410c;
+  background: #f0fdfa;
+  color: #0f766e;
   padding: 6px 10px;
   border-radius: 999px;
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 800;
 }
 
 .form-row {
@@ -80,33 +81,39 @@ th {
   min-width: 240px;
 
   label {
-    font-weight: 700;
+    font-weight: 800;
     margin-bottom: 8px;
-    color: #1f2937;
+    color: #0f172a;
   }
 
   input {
-    height: 46px;
-    border: 1px solid #d1d5db;
-    border-radius: 10px;
-    padding: 0 12px;
+    height: 48px;
+    border: 1px solid #d7e0ea;
+    border-radius: 12px;
+    padding: 0 14px;
     font-size: 15px;
+    outline: none;
+  }
+
+  input:focus {
+    border-color: #0f766e;
+    box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.12);
   }
 }
 
 button {
-  height: 46px;
+  height: 48px;
   border: none;
-  border-radius: 10px;
-  background: #143a63;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #0f766e, #065f66);
   color: white;
-  padding: 0 18px;
-  font-weight: 700;
+  padding: 0 20px;
+  font-weight: 800;
   cursor: pointer;
 }
 
 button:hover {
-  background: #0f7fa8;
+  background: linear-gradient(135deg, #115e59, #064e52);
 }
 
 .hint {
@@ -118,7 +125,7 @@ button:hover {
   border: 1px dashed #cbd5e1;
   color: #64748b;
   padding: 18px;
-  border-radius: 12px;
+  border-radius: 14px;
 }
 
 .error {
@@ -126,19 +133,51 @@ button:hover {
   background: #fee2e2;
   color: #b91c1c;
   padding: 12px;
-  border-radius: 10px;
-  font-weight: 600;
+  border-radius: 12px;
+  font-weight: 700;
 }
 
 .success {
   margin-top: 14px;
-  background: #dcfce7;
-  color: #166534;
+  background: #ecfdf5;
+  color: #0f766e;
   padding: 12px;
-  border-radius: 10px;
-  font-weight: 600;
+  border-radius: 12px;
+  font-weight: 700;
 }
 
 .result {
-  border-left: 5px solid #16a34a;
+  border-left: 5px solid #0f766e;
+}
+
+.scanner-box {
+  margin-top: 18px;
+  background: #071b36;
+  border-radius: 20px;
+  padding: 18px;
+  color: white;
+}
+
+.scanner-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+zxing-scanner {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  margin: auto;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.secondary {
+  background: #64748b;
+}
+
+.secondary:hover {
+  background: #475569;
 }

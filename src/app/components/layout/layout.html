@@ -1,38 +1,102 @@
-<div class="app-shell">
-  <header class="topbar">
+<div class="app-shell" [class.sidebar-closed]="sidebarClosed">
+  <aside class="sidebar">
     <div class="brand" (click)="goHome()">
       <div class="logo">CHU</div>
+
       <div>
-        <h1>Gestion des Décès</h1>
-        <p>Plateforme de traçabilité hospitalière</p>
+        <h1>Gestion Décès</h1>
+        <p>Traçabilité hospitalière</p>
       </div>
     </div>
 
     <nav class="nav">
-      <button type="button" (click)="router.navigate(['/dashboard'])">
+      <button routerLink="/dashboard" routerLinkActive="active">
+        <span>⌂</span>
         Dashboard
       </button>
+
       <button type="button" (click)="goHome()">
+        <span>👤</span>
         Mon espace
       </button>
-      <button type="button" (click)="router.navigate(['/historique'])">
-  Historique
-</button>
+
+      <button routerLink="/historique" routerLinkActive="active">
+        <span>◷</span>
+        Historique
+      </button>
+
+      <button
+        *ngIf="canSeeAnomalies()"
+        routerLink="/anomalies"
+        routerLinkActive="active"
+      >
+        <span>⚠</span>
+        Anomalies
+      </button>
     </nav>
 
-    <div class="user-box" *ngIf="user">
-      <div class="user-info">
-        <strong>{{ user.nom }}</strong>
-        <span>{{ roleLabel }}</span>
-      </div>
+    <div class="user-card" *ngIf="user">
+      <div class="avatar">👤</div>
 
-      <button type="button" (click)="logout()">
-        Déconnexion
+      <strong>{{ user.nom }}</strong>
+      <small>{{ user.email }}</small>
+
+      <button type="button" class="logout" (click)="logout()">
+        ⇦ Déconnexion
       </button>
     </div>
-  </header>
+  </aside>
 
-  <main class="content">
-    <router-outlet></router-outlet>
+  <main class="main">
+    <header class="topbar">
+      <button type="button" class="menu-btn" (click)="toggleSidebar()">
+        ☰
+      </button>
+
+      <div class="top-title">
+        <h2>Suivi des décès</h2>
+        <p>Plateforme de traçabilité hospitalière</p>
+      </div>
+
+      <div class="top-user" *ngIf="user">
+        <div class="notif-wrapper">
+          <button type="button" class="notif-btn" (click)="toggleNotifications()">
+            🔔
+            <span class="notif-badge" *ngIf="notificationsNonLues > 0">
+              {{ notificationsNonLues }}
+            </span>
+          </button>
+
+          <div class="notif-dropdown" *ngIf="notificationsOpen">
+            <div class="notif-title">
+              Notifications
+            </div>
+
+            <div class="notif-empty" *ngIf="notifications.length === 0">
+              Aucune notification
+            </div>
+
+            <button
+              type="button"
+              class="notif-item"
+              *ngFor="let notification of notifications"
+              [class.unread]="!notification.lue"
+              (click)="ouvrirNotification(notification)"
+            >
+              <strong>{{ notification.titre }}</strong>
+              <span>{{ notification.message }}</span>
+              <small>{{ notification.dateCreation | date:'dd/MM/yyyy HH:mm' }}</small>
+            </button>
+          </div>
+        </div>
+
+        <span class="mini-avatar">👤</span>
+        <strong>{{ user.nom }}</strong>
+      </div>
+    </header>
+
+    <section class="content">
+      <router-outlet></router-outlet>
+    </section>
   </main>
 </div>
